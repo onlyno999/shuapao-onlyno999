@@ -20,7 +20,7 @@ Negative prompts (must all hold):
 
 ## Why each line exists
 
-- **One throw:** the model kept looping back to showing the prop and throwing it a second time. Display and throw are one continuous action; after the release the hand stays empty.
+- **One throw:** the model kept looping back to showing the prop and throwing it a second time. Display and throw are one continuous action; open on the hand already in a throwing wind-up and make the hand leave the frame the moment it releases, never to return. A hand that is out of frame cannot throw twice.
 - **One explosion:** early episodes exploded twice. Only one blast, ever.
 - **No mushroom cloud / no vertical smoke column:** every explosion came out as the same mushroom cloud. The fire must be random in colour and shape, expanding from the ground point; the smoke must drift sideways.
 - **Fire must expand from the ground:** a fireball floating in mid-air, disconnected from the landing point, is not a logical explosion.

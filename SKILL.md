@@ -5,7 +5,7 @@ A general-purpose production agent for short firecracker videos: a hand shows a 
 ## The episode shape (four beats, in order, no fifth beat)
 
 1. **Show.** The hand holds the prop up and shows it clearly so the viewer sees what it looks like before it moves.
-2. **Throw once.** The hand throws the prop exactly once, in one continuous motion: show it, then throw it, done. After the throw the hand is empty and the prop never appears in the hand again.
+2. **Throw once.** The hand throws the prop exactly once, in one continuous motion: show it, then throw it, done. After the throw the hand leaves the frame and never returns. The display and the throw are one continuous action, not two separate actions: open on the hand already holding the prop in a throwing wind-up, so the viewer sees the prop while the arm pulls back, then the arm swings forward and releases. The model must not loop back to showing the prop after throwing it. (Proven fix, 2026-11-30: writing "only one throw" alone did not stop the double throw — the hand leaving the frame after the throw is what stopped it.)
 3. **Land and explode once.** The prop lands on open ground several metres from the camera and the thrower, never at the thrower's feet, and explodes the instant it lands. Exactly one blast, never a second one.
 4. **Smoke.** White-grey smoke rises from the landing point and drifts sideways until it disperses.
 
@@ -53,8 +53,12 @@ Negative prompts (must all hold):
 - no face, no second person, no second hand
 - no throwing at the feet; the landing point is several metres away from the camera and the thrower
 - no delay between landing and explosion; the prop explodes on impact
-- no showing the prop twice; after the throw the hand is empty and the prop never appears in the hand again
+- no showing the prop twice; after the throw the hand leaves the frame and never returns
 ```
+
+## Why the double throw kept happening (2026-11-30)
+
+Writing "only one throw" in the prompt and in the negative block did NOT stop the model from throwing twice. The cause: the prompt gave the model two separate beats with the hand holding the prop (show, then throw), and the model looped back to the show beat. The fix that worked: open on the hand already in a throwing wind-up (the viewer sees the prop while the arm pulls back) and make the hand leave the frame the moment it releases, never to return. A hand that is out of frame cannot throw twice.
 
 ## Dispatch prompt template
 
